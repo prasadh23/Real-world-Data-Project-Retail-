@@ -1,0 +1,665 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Retail Sales Analysis Report</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:40px;
+background:#f4f4f4;
+}
+
+h1,h2{
+color:#0A3D62;
+}
+
+table{
+border-collapse:collapse;
+width:100%;
+margin-bottom:30px;
+}
+
+table,th,td{
+border:1px solid #ccc;
+}
+
+th,td{
+padding:10px;
+text-align:center;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:30px;
+border-radius:10px;
+box-shadow:0px 0px 10px lightgray;
+}
+
+img{
+width:80%;
+display:block;
+margin:auto;
+}
+
+.metric{
+font-size:20px;
+font-weight:bold;
+color:#006266;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1 align="center">
+Retail Sales Analysis & Prediction Report
+</h1>
+
+<div class="card">
+
+<h2>Dataset Overview</h2>
+
+<table>
+
+<tr>
+<th>Rows</th>
+<th>Columns</th>
+<th>Missing Values</th>
+<th>Duplicates Removed</th>
+</tr>
+
+<tr>
+<td>120000</td>
+<td>21</td>
+<td>0</td>
+<td>Yes</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>Dataset Preview</h2>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>transaction_id</th>
+      <th>transaction_date</th>
+      <th>customer_id</th>
+      <th>customer_gender</th>
+      <th>customer_age_group</th>
+      <th>customer_segment</th>
+      <th>product_id</th>
+      <th>product_name</th>
+      <th>category</th>
+      <th>brand</th>
+      <th>quantity</th>
+      <th>unit_price</th>
+      <th>discount_pct</th>
+      <th>sales_amount</th>
+      <th>payment_method</th>
+      <th>sales_channel</th>
+      <th>region</th>
+      <th>Year</th>
+      <th>Month</th>
+      <th>Month_Name</th>
+      <th>Day</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>T0000001</td>
+      <td>2024-04-24</td>
+      <td>C000820</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+      <td>P1082</td>
+      <td>Dumbbells</td>
+      <td>6</td>
+      <td>0</td>
+      <td>2</td>
+      <td>313.53</td>
+      <td>20</td>
+      <td>501.65</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2</td>
+      <td>2024</td>
+      <td>4</td>
+      <td>April</td>
+      <td>24</td>
+    </tr>
+    <tr>
+      <td>T0000002</td>
+      <td>2025-07-12</td>
+      <td>C002849</td>
+      <td>2</td>
+      <td>3</td>
+      <td>1</td>
+      <td>P1087</td>
+      <td>Running Shoes</td>
+      <td>6</td>
+      <td>2</td>
+      <td>1</td>
+      <td>366.16</td>
+      <td>0</td>
+      <td>366.16</td>
+      <td>1</td>
+      <td>2</td>
+      <td>3</td>
+      <td>2025</td>
+      <td>7</td>
+      <td>July</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td>T0000003</td>
+      <td>2025-06-01</td>
+      <td>C019727</td>
+      <td>1</td>
+      <td>4</td>
+      <td>2</td>
+      <td>P1030</td>
+      <td>Sneakers</td>
+      <td>2</td>
+      <td>2</td>
+      <td>1</td>
+      <td>27.99</td>
+      <td>0</td>
+      <td>27.99</td>
+      <td>3</td>
+      <td>0</td>
+      <td>3</td>
+      <td>2025</td>
+      <td>6</td>
+      <td>June</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>T0000004</td>
+      <td>2025-08-26</td>
+      <td>C009116</td>
+      <td>1</td>
+      <td>1</td>
+      <td>3</td>
+      <td>P1058</td>
+      <td>Sunscreen</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2</td>
+      <td>102.01</td>
+      <td>15</td>
+      <td>173.42</td>
+      <td>0</td>
+      <td>0</td>
+      <td>3</td>
+      <td>2025</td>
+      <td>8</td>
+      <td>August</td>
+      <td>26</td>
+    </tr>
+    <tr>
+      <td>T0000005</td>
+      <td>2024-12-10</td>
+      <td>C003350</td>
+      <td>1</td>
+      <td>3</td>
+      <td>1</td>
+      <td>P1028</td>
+      <td>Sneakers</td>
+      <td>2</td>
+      <td>0</td>
+      <td>1</td>
+      <td>259.55</td>
+      <td>0</td>
+      <td>259.55</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>2024</td>
+      <td>12</td>
+      <td>December</td>
+      <td>10</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+<div class="card">
+
+<h2>Summary Statistics</h2>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>transaction_date</th>
+      <th>customer_gender</th>
+      <th>customer_age_group</th>
+      <th>customer_segment</th>
+      <th>category</th>
+      <th>brand</th>
+      <th>quantity</th>
+      <th>unit_price</th>
+      <th>discount_pct</th>
+      <th>sales_amount</th>
+      <th>payment_method</th>
+      <th>sales_channel</th>
+      <th>region</th>
+      <th>Year</th>
+      <th>Month</th>
+      <th>Day</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>count</th>
+      <td>120000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+      <td>120000.000000</td>
+    </tr>
+    <tr>
+      <th>mean</th>
+      <td>2024-12-30 12:00:54.720000</td>
+      <td>0.996983</td>
+      <td>2.002725</td>
+      <td>1.500558</td>
+      <td>3.509625</td>
+      <td>0.996683</td>
+      <td>1.662908</td>
+      <td>240.621785</td>
+      <td>5.496500</td>
+      <td>377.975454</td>
+      <td>1.995625</td>
+      <td>0.997483</td>
+      <td>1.998442</td>
+      <td>2024.499150</td>
+      <td>6.506475</td>
+      <td>15.706092</td>
+    </tr>
+    <tr>
+      <th>min</th>
+      <td>2024-01-01 00:00:00</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>1.000000</td>
+      <td>7.730000</td>
+      <td>0.000000</td>
+      <td>5.410000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>0.000000</td>
+      <td>2024.000000</td>
+      <td>1.000000</td>
+      <td>1.000000</td>
+    </tr>
+    <tr>
+      <th>25%</th>
+      <td>2024-06-30 00:00:00</td>
+      <td>0.000000</td>
+      <td>1.000000</td>
+      <td>0.000000</td>
+      <td>2.000000</td>
+      <td>0.000000</td>
+      <td>1.000000</td>
+      <td>102.010000</td>
+      <td>0.000000</td>
+      <td>136.860000</td>
+      <td>1.000000</td>
+      <td>0.000000</td>
+      <td>1.000000</td>
+      <td>2024.000000</td>
+      <td>4.000000</td>
+      <td>8.000000</td>
+    </tr>
+    <tr>
+      <th>50%</th>
+      <td>2024-12-31 00:00:00</td>
+      <td>1.000000</td>
+      <td>2.000000</td>
+      <td>1.000000</td>
+      <td>4.000000</td>
+      <td>1.000000</td>
+      <td>1.000000</td>
+      <td>238.750000</td>
+      <td>0.000000</td>
+      <td>295.980000</td>
+      <td>2.000000</td>
+      <td>1.000000</td>
+      <td>2.000000</td>
+      <td>2024.000000</td>
+      <td>7.000000</td>
+      <td>16.000000</td>
+    </tr>
+    <tr>
+      <th>75%</th>
+      <td>2025-07-02 00:00:00</td>
+      <td>2.000000</td>
+      <td>3.000000</td>
+      <td>3.000000</td>
+      <td>6.000000</td>
+      <td>2.000000</td>
+      <td>2.000000</td>
+      <td>379.000000</td>
+      <td>10.000000</td>
+      <td>461.500000</td>
+      <td>3.000000</td>
+      <td>2.000000</td>
+      <td>3.000000</td>
+      <td>2025.000000</td>
+      <td>9.000000</td>
+      <td>23.000000</td>
+    </tr>
+    <tr>
+      <th>max</th>
+      <td>2025-12-30 00:00:00</td>
+      <td>2.000000</td>
+      <td>4.000000</td>
+      <td>3.000000</td>
+      <td>7.000000</td>
+      <td>2.000000</td>
+      <td>5.000000</td>
+      <td>493.510000</td>
+      <td>30.000000</td>
+      <td>2467.550000</td>
+      <td>4.000000</td>
+      <td>2.000000</td>
+      <td>4.000000</td>
+      <td>2025.000000</td>
+      <td>12.000000</td>
+      <td>31.000000</td>
+    </tr>
+    <tr>
+      <th>std</th>
+      <td>NaN</td>
+      <td>0.817382</td>
+      <td>1.413807</td>
+      <td>1.119000</td>
+      <td>2.291208</td>
+      <td>0.816912</td>
+      <td>1.014291</td>
+      <td>146.457057</td>
+      <td>8.193257</td>
+      <td>356.893357</td>
+      <td>1.414799</td>
+      <td>0.815454</td>
+      <td>1.415712</td>
+      <td>0.500001</td>
+      <td>3.445941</td>
+      <td>8.799549</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+<div class="card">
+<h2>Model Performance</h2>
+
+<p class="metric">MAE : 0.20</p>
+
+<p class="metric">RMSE : 1.94</p>
+
+<p class="metric">R² Score : 1.0000</p>
+
+</div>
+
+<div class="card">
+
+<h2>Feature Importance</h2>
+
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Feature</th>
+      <th>Importance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>quantity</td>
+      <td>0.539467</td>
+    </tr>
+    <tr>
+      <td>unit_price</td>
+      <td>0.444982</td>
+    </tr>
+    <tr>
+      <td>discount_pct</td>
+      <td>0.015359</td>
+    </tr>
+    <tr>
+      <td>category</td>
+      <td>0.000099</td>
+    </tr>
+    <tr>
+      <td>brand</td>
+      <td>0.000059</td>
+    </tr>
+    <tr>
+      <td>Day</td>
+      <td>0.000008</td>
+    </tr>
+    <tr>
+      <td>Month</td>
+      <td>0.000006</td>
+    </tr>
+    <tr>
+      <td>customer_age_group</td>
+      <td>0.000004</td>
+    </tr>
+    <tr>
+      <td>region</td>
+      <td>0.000004</td>
+    </tr>
+    <tr>
+      <td>payment_method</td>
+      <td>0.000003</td>
+    </tr>
+    <tr>
+      <td>customer_segment</td>
+      <td>0.000003</td>
+    </tr>
+    <tr>
+      <td>sales_channel</td>
+      <td>0.000003</td>
+    </tr>
+    <tr>
+      <td>customer_gender</td>
+      <td>0.000002</td>
+    </tr>
+  </tbody>
+</table>
+
+</div>
+
+
+
+    <div class="card">
+
+    <h2>Sales by Category</h2>
+
+    <img src="images/sales_by_category.png">
+
+    </div>
+
+    
+
+    <div class="card">
+
+    <h2>Sales by Region</h2>
+
+    <img src="images/sales_by_region.png">
+
+    </div>
+
+    
+
+    <div class="card">
+
+    <h2>Monthly Sales Trend</h2>
+
+    <img src="images/monthly_sales.png">
+
+    </div>
+
+    
+
+    <div class="card">
+
+    <h2>Sales Channel</h2>
+
+    <img src="images/sales_channel.png">
+
+    </div>
+
+    
+
+    <div class="card">
+
+    <h2>Payment Method</h2>
+
+    <img src="images/payment_method.png">
+
+    </div>
+
+    
+
+    <div class="card">
+
+    <h2>Top Products</h2>
+
+    <img src="images/top_products.png">
+
+    </div>
+
+    
+
+    <div class="card">
+
+    <h2>Customer Segment</h2>
+
+    <img src="images/customer_segment.png">
+
+    </div>
+
+    
+
+    <div class="card">
+
+    <h2>Brand Performance</h2>
+
+    <img src="images/brand_sales.png">
+
+    </div>
+
+    
+
+    <div class="card">
+
+    <h2>Quantity Distribution</h2>
+
+    <img src="images/quantity_distribution.png">
+
+    </div>
+
+    
+
+    <div class="card">
+
+    <h2>Discount vs Sales</h2>
+
+    <img src="images/discount_vs_sales.png">
+
+    </div>
+
+    
+
+    <div class="card">
+
+    <h2>Feature Importance</h2>
+
+    <img src="images/feature_importance.png">
+
+    </div>
+
+    
+
+    <div class="card">
+
+    <h2>Actual vs Predicted</h2>
+
+    <img src="images/actual_vs_predicted.png">
+
+    </div>
+
+    
+
+<div class="card">
+
+<h2>Business Insights</h2>
+
+<ul>
+
+<li>Highest Sales Category : <b>Beauty</b></li>
+
+<li>Highest Sales Region : <b>Central</b></li>
+
+<li>Best Sales Channel : <b>In-Store</b></li>
+
+<li>Best Customer Segment : <b>Loyal</b></li>
+
+<li>Top Selling Product : <b>Bread</b></li>
+
+<li>Highest Performing Brand : <b>Brand 2</b></li>
+
+<li>Machine Learning model achieved an R² score of <b>1.0000</b>.</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>Conclusion</h2>
+
+<p>
+
+The Retail Sales Analysis project successfully analyzed customer purchasing patterns and built a Random Forest Regression model for predicting sales. The project demonstrates data preprocessing, exploratory data analysis, feature engineering, predictive modeling, and business insight generation. The results provide actionable recommendations for improving retail sales performance.
+
+</p>
+
+</div>
+
+</body>
+
+</html>
+
